@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34205.153
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriviaApp.API", "TriviaApp.API.csproj", "{F78F2659-4A16-42F5-A3FC-AA126C36864C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriviaApp.Web", "..\TriviaApp.Web\TriviaApp.Web.csproj", "{D8CE991A-69A6-42CC-8586-249E9DB7DFFE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriviaApp.Domain", "..\TriviaApp.Domain\TriviaApp.Domain.csproj", "{DEDC9E8F-1BBE-4B85-80ED-063C20C961A8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriviaApp.Application", "..\TriviaApp.Application\TriviaApp.Application.csproj", "{14A9B10B-B934-43C1-80DD-EE61D09C29A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriviaApp.Infrastructure", "..\TriviaApp.Infrastructure\TriviaApp.Infrastructure.csproj", "{D7D46516-C9DF-4754-88F0-CCCF153033BA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{780743FC-6D2A-4B54-A839-C5785315AE25}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{14151970-28B3-47C9-9FD3-A97112D21A4A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{CFF54425-86BA-4A78-AA7A-4EF8E93F1073}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F78F2659-4A16-42F5-A3FC-AA126C36864C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F78F2659-4A16-42F5-A3FC-AA126C36864C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F78F2659-4A16-42F5-A3FC-AA126C36864C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F78F2659-4A16-42F5-A3FC-AA126C36864C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8CE991A-69A6-42CC-8586-249E9DB7DFFE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8CE991A-69A6-42CC-8586-249E9DB7DFFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8CE991A-69A6-42CC-8586-249E9DB7DFFE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8CE991A-69A6-42CC-8586-249E9DB7DFFE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DEDC9E8F-1BBE-4B85-80ED-063C20C961A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEDC9E8F-1BBE-4B85-80ED-063C20C961A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEDC9E8F-1BBE-4B85-80ED-063C20C961A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEDC9E8F-1BBE-4B85-80ED-063C20C961A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14A9B10B-B934-43C1-80DD-EE61D09C29A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14A9B10B-B934-43C1-80DD-EE61D09C29A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14A9B10B-B934-43C1-80DD-EE61D09C29A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14A9B10B-B934-43C1-80DD-EE61D09C29A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7D46516-C9DF-4754-88F0-CCCF153033BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7D46516-C9DF-4754-88F0-CCCF153033BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7D46516-C9DF-4754-88F0-CCCF153033BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7D46516-C9DF-4754-88F0-CCCF153033BA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DEDC9E8F-1BBE-4B85-80ED-063C20C961A8} = {14151970-28B3-47C9-9FD3-A97112D21A4A}
+		{14A9B10B-B934-43C1-80DD-EE61D09C29A7} = {780743FC-6D2A-4B54-A839-C5785315AE25}
+		{D7D46516-C9DF-4754-88F0-CCCF153033BA} = {CFF54425-86BA-4A78-AA7A-4EF8E93F1073}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2AB5AADD-521F-401F-B650-A9F701DDF5E7}
+	EndGlobalSection
+EndGlobal
