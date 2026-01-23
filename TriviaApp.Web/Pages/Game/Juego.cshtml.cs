@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Text.Json;
 using TriviaApp.Web.Model;
 using TriviaApp.Web.Services;
 
@@ -28,12 +29,23 @@ namespace TriviaApp.Web.Pages.Game
 
             Preguntas = await _triviaApiService.IniciarJuegoAsync(categoriaId);
 
+            // Guardar preguntas en sesión
+            HttpContext.Session.SetString(
+                "PreguntasJuego",
+                JsonSerializer.Serialize(Preguntas)
+            );
+
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync(int categoriaId)
         {
-            Preguntas = await _triviaApiService.IniciarJuegoAsync(categoriaId);
+            var preguntasJson = HttpContext.Session.GetString("PreguntasJuego");
+
+            if (string.IsNullOrEmpty(preguntasJson))
+                return RedirectToPage("/Index");
+
+            Preguntas = JsonSerializer.Deserialize<List<QuestionDTO>>(preguntasJson)!;
 
             int puntaje = 0;
 
@@ -57,7 +69,7 @@ namespace TriviaApp.Web.Pages.Game
                 Puntaje = puntaje
             });
 
-            return RedirectToPage("Game/ResultadoPartida", new { puntaje });
+            return RedirectToPage("ResultadoPartida", new { puntaje });
         }
     }
 }
