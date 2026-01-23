@@ -5,11 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using TriviaApp.Domain.Entities;
 
-namespace TriviaApp.Application.Interfaces.Services
+namespace TriviaApp.Application.Interfaces.Repositories
 {
-    public interface IResultadoService
+    public interface IPartidaRepository
     {
-        Task SaveResultadoAsync(int usuarioId, int categoriaId, int puntaje);
+        Task SaveResultadoAsync(Resultado resultado);
         Task<IEnumerable<Resultado>> GetHistorialAsync(int usuarioId);
     }
 }

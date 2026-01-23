@@ -36,12 +36,12 @@ namespace TriviaApp.API
 
             services.AddScoped<IUsuarioRepository, UsuarioRepository>();
             services.AddScoped<ITriviaRepository, TriviaRepository>();
-            services.AddScoped<IResultadoRepository, ResultadoRepository>();
+            services.AddScoped<IPartidaRepository, PartidaRepository>();
             services.AddScoped<IRankingRepository, RankingRepository>();
 
             services.AddScoped<IUsuarioService, UsuarioService>();
             services.AddScoped<ITriviaService, TriviaService>();
-            services.AddScoped<IResultadoService, ResultadoService>();
+            services.AddScoped<IPartidaService, PartidaService>();
             services.AddScoped<IRankingService, RankingService>();
 
             services.AddControllers();

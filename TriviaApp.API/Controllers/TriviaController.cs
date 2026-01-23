@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TriviaApp.API.DTOs;
 using TriviaApp.Application.Interfaces.Services;
+using TriviaApp.Application.Services;
 
 namespace TriviaApp.API.Controllers
 {
@@ -16,7 +17,7 @@ namespace TriviaApp.API.Controllers
         }
 
         // Categorías
-        [HttpGet("categorias")]
+        [HttpGet("Categorias")]
         public async Task<IActionResult> ObtenerCategorias()
         {
             var categorias = await _triviaService.GetCategoriasAsync();
@@ -24,7 +25,7 @@ namespace TriviaApp.API.Controllers
         }
 
         // Juego
-        [HttpGet("jugar/{categoriaId}")]
+        [HttpGet("IniciarJuego/{categoriaId}")]
         public async Task<IActionResult> Jugar(int categoriaId)
         {
             var preguntas = await _triviaService.GetTriviaAsync(categoriaId);
@@ -36,11 +37,31 @@ namespace TriviaApp.API.Controllers
                 Respuestas = p.Respuestas.Select(r => new RespuestaDTO
                 {
                     RespuestaId = r.RespuestaId,
-                    Texto = r.Texto
+                    Texto = r.Texto,
+                    RespuestaCorrecta = r.RespuestaCorrecta
                 }).ToList()
             });
 
             return Ok(response);
         }
+
+        //[HttpPost("Finalizar")]
+        //public async Task<IActionResult> Finalizar([FromBody] GameResultRequestDTO request)
+        //{
+        //    if (request.Puntaje < 0)
+        //        return BadRequest("Puntaje inválido");
+
+        //    // Guardar resultado
+        //    await _resultadoService.SaveResultadoAsync(
+        //        request.UsuarioId,
+        //        request.CategoriaId,
+        //        request.Puntaje
+        //    );
+
+        //    return Ok(new GameResultResponseDTO
+        //    {
+        //        Puntaje = request.Puntaje
+        //    });
+        //}
     }
 }

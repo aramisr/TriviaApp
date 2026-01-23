@@ -12,11 +12,11 @@ using TriviaApp.Infrastructure.Contexts;
 
 namespace TriviaApp.Infrastructure.Repositories
 {
-    public class ResultadoRepository : IResultadoRepository
+    public class PartidaRepository : IPartidaRepository
     {
         private readonly DapperContext _dapperContext;
 
-        public ResultadoRepository(DapperContext dapperContext)
+        public PartidaRepository(DapperContext dapperContext)
         {
             _dapperContext = dapperContext;
         }

@@ -1,9 +1,29 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page Trivia App";
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Bienvenido</h1>
+<h2 class="text-center mb-4">¡Elige una categoría para iniciar la Trivia!</h2>
+
+<div class="row justify-content-center">
+    @foreach (var categoria in Model.Categorias)
+    {
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4 text-center">
+                <div class="card-body">
+                    <h5 class="card-title">@categoria.Nombre</h5>
+                    <p class="card-text">
+                        @categoria.Descripcion
+                    </p>
+
+                    <a asp-page="Game/Juego"
+                       asp-route-categoriaId="@categoria.CategoriaId"
+                       class="btn btn-primary">
+                        Jugar
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
 </div>

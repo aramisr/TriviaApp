@@ -1,0 +1,36 @@
+﻿@page
+@model JuegoModel
+@{
+    ViewData["Title"] = "Juego de Trivia";
+}
+<h3 class="mb-4">Responde las preguntas</h3>
+
+<form method="post">
+    @for (int i = 0; i < Model.Preguntas.Count; i++)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>@Model.Preguntas[i].Texto</h5>
+
+                @foreach (var respuesta in Model.Preguntas[i].Respuestas)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="RespuestasSeleccionadas[@i]"
+                               value="@respuesta.RespuestaId"
+                               required />
+
+                        <label class="form-check-label">
+                            @respuesta.Texto
+                        </label>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-success">
+        Finalizar juego
+    </button>
+</form>

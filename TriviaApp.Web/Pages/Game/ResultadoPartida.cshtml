@@ -1,0 +1,9 @@
+﻿@page
+@model TriviaApp.Web.Pages.Game.ResultadoPartidaModel
+
+<div class="alert alert-info text-center">
+    <h4>¡Juego finalizado!</h4>
+    <p>Tu puntaje fue: <strong>@Model.Puntaje / 3</strong></p>
+</div>
+
+<a class="btn btn-primary" asp-page="/Index">Volver al inicio</a>

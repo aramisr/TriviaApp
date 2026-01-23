@@ -9,11 +9,11 @@ using TriviaApp.Domain.Entities;
 
 namespace TriviaApp.Application.Services
 {
-    public class ResultadoService : IResultadoService
+    public class PartidaService : IPartidaService
     {
-        private readonly IResultadoRepository _repository;
+        private readonly IPartidaRepository _repository;
 
-        public ResultadoService(IResultadoRepository repository)
+        public PartidaService(IPartidaRepository repository)
         {
             _repository = repository;
         }

@@ -4,6 +4,6 @@
     {
         public int UsuarioId { get; set; }
         public int CategoriaId { get; set; }
-        public List<int> RespuestasSeleccionadas { get; set; }
+        public int Puntaje { get; set; }
     }
 }

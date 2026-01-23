@@ -39,31 +39,26 @@ namespace TriviaApp.Web.Services
 
             return response.IsSuccessStatusCode;
         }
-
         // ============================
-        // CATEGORÍAS
+        // TRIVIA
         // ============================
 
         public async Task<List<CategoryDTO>> GetCategoriesAsync()
         {
-            return await _http.GetFromJsonAsync<List<CategoryDTO>>("trivia/categorias")
+            return await _http.GetFromJsonAsync<List<CategoryDTO>>("trivia/Categorias")
                    ?? new List<CategoryDTO>();
         }
 
-        // ============================
-        // JUEGO
-        // ============================
-
-        public async Task<List<QuestionDTO>> GetGameAsync(int categoriaId)
+        public async Task<List<QuestionDTO>> IniciarJuegoAsync(int categoriaId)
         {
             return await _http.GetFromJsonAsync<List<QuestionDTO>>(
-                $"trivia/jugar/{categoriaId}"
+                $"trivia/IniciarJuego/{categoriaId}"
             ) ?? new List<QuestionDTO>();
         }
 
-        public async Task<int> FinalizarJuegoAsync(GameResultRequestDTO request)
+        public async Task<int> SavePartidaAsync(GameResultRequestDTO request)
         {
-            var response = await _http.PostAsJsonAsync("trivia/finalizar", request);
+            var response = await _http.PostAsJsonAsync("partida/SaveResultadoPartida", request);
 
             response.EnsureSuccessStatusCode();
 
@@ -73,7 +68,7 @@ namespace TriviaApp.Web.Services
         }
 
         // ============================
-        // HISTORIAL
+        // HISTORIAL PARTIDAS
         // ============================
 
         public async Task<List<HistoryDTO>> GetHistoryAsync(int usuarioId)
@@ -90,7 +85,7 @@ namespace TriviaApp.Web.Services
         public async Task<List<RankingDTO>> GetRankingAsync()
         {
             return await _http.GetFromJsonAsync<List<RankingDTO>>(
-                "ranking"
+                "Ranking"
             ) ?? new List<RankingDTO>();
         }
     }

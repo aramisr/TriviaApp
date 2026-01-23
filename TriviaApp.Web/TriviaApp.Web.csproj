@@ -7,8 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Pages\Categories\" />
-    <Folder Include="Pages\Game\" />
     <Folder Include="Pages\Ranking\" />
   </ItemGroup>
 

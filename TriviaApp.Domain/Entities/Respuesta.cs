@@ -10,5 +10,6 @@ namespace TriviaApp.Domain.Entities
     {
         public int RespuestaId { get; set; }
         public string Texto { get; set; }
+        public bool RespuestaCorrecta { get; set; }
     }
 }

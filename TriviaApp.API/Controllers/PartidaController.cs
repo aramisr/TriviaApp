@@ -6,27 +6,33 @@ using TriviaApp.Application.Interfaces.Services;
 namespace TriviaApp.API.Controllers
 {
     [ApiController]
-    [Route("api/resultados")]
+    [Route("api/partida")]
     public class PartidaController : ControllerBase
     {
-        private readonly IResultadoService _resultadoService;
+        private readonly IPartidaService _resultadoService;
 
-        public PartidaController(IResultadoService resultadoService)
+        public PartidaController(IPartidaService resultadoService)
         {
             _resultadoService = resultadoService;
         }
 
         // Guardar resultado de la partida jugada
-        [HttpPost]
+        [HttpPost("SaveResultadoPartida")]
         public async Task<IActionResult> SaveResultadoPartida([FromBody] ResultadoRequestDTO request)
         {
+            if (request.Puntaje < 0)
+                return BadRequest("Puntaje inválido");
+
             await _resultadoService.SaveResultadoAsync(
                 request.UsuarioId,
                 request.CategoriaId,
                 request.Puntaje
             );
 
-            return Ok();
+            return Ok(new ResultadoResponseDTO
+            {
+                Puntaje = request.Puntaje
+            });
         }
 
         // Historial de partida by usuario
