@@ -1,0 +1,28 @@
+﻿@page
+@model TriviaApp.Web.Pages.Ranking.RankingModel
+@{
+    ViewData["Title"] = "Tabla de posiciones";
+}
+
+<h3 class="mb-4">Tabla de posiciones</h3>
+
+<table class="table table-striped table-bordered text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Usuario</th>
+            <th>Puntaje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < Model.Ranking.Count; i++)
+        {
+            <tr>
+                <td>@(i + 1)</td>
+                <td>@Model.Ranking[i].Username</td>
+                <td>@Model.Ranking[i].PuntajeTotal</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a class="btn btn-primary" asp-page="/Index">Volver al inicio</a>

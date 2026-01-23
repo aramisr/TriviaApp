@@ -1,4 +1,5 @@
-﻿using TriviaApp.Web.Model;
+﻿using System.Net.Http;
+using TriviaApp.Web.Model;
 
 namespace TriviaApp.Web.Services
 {
@@ -85,7 +86,7 @@ namespace TriviaApp.Web.Services
         public async Task<List<RankingDTO>> GetRankingAsync()
         {
             return await _http.GetFromJsonAsync<List<RankingDTO>>(
-                "Ranking"
+                "Ranking/GetRanking"
             ) ?? new List<RankingDTO>();
         }
     }

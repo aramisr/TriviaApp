@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
 using TriviaApp.Web.Services;
 
 namespace TriviaApp.Web.Pages.Auth
@@ -14,15 +15,20 @@ namespace TriviaApp.Web.Pages.Auth
         }
 
         [BindProperty]
-        public string Username { get; set; }
+        [Required(ErrorMessage = "El usuario es obligatorio")]
+        public string Username { get; set; } = string.Empty;
 
         [BindProperty]
-        public string Password { get; set; }
+        [Required(ErrorMessage = "La contraseña es obligatoria")]
+        public string Password { get; set; } = string.Empty;
 
-        public string Error { get; set; }
+        public string Error { get; set; } = string.Empty;
 
         public async Task<IActionResult> OnPostAsync()
         {
+            if (!ModelState.IsValid)
+                return Page();
+
             var user = await _api.LoginAsync(Username, Password);
 
             if (user == null)
