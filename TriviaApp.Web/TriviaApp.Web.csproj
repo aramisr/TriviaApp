@@ -7,12 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Model\" />
-    <Folder Include="Pages\Auth\" />
     <Folder Include="Pages\Categories\" />
     <Folder Include="Pages\Game\" />
     <Folder Include="Pages\Ranking\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>

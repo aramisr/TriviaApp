@@ -9,7 +9,7 @@ namespace TriviaApp.Application.Interfaces.Repositories
 {
     public interface IUsuarioRepository
     {
-        Task<int> AddUsuarioAsync(string username, string passwordHash);
+        Task<int> SaveUsuarioAsync(string username, string passwordHash);
         Task<Usuario> LoginByUsernameAsync(string username);
     }
 }

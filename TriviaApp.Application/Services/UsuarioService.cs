@@ -19,14 +19,14 @@ namespace TriviaApp.Application.Services
             _repository = repository;
         }
 
-        public async Task<int> AddUsuarioAsync(string username, string password)
+        public async Task<int> SaveUsuarioAsync(string username, string password)
         {
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
                 throw new Exception("Usuario y contraseña son obligatorios");
 
             var passwordHash = HashPassword(password);
 
-            return await _repository.AddUsuarioAsync(username, passwordHash);
+            return await _repository.SaveUsuarioAsync(username, passwordHash);
         }
 
         public async Task<Usuario?> LoginAsync(string username, string password)

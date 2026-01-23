@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace TriviaApp.Domain.Entities
 {
-    internal class Categoria
+    public class Categoria
     {
+        public int CategoriaId { get; set; }
+        public string Nombre { get; set; }
     }
 }

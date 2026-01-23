@@ -1,13 +1,16 @@
+using TriviaApp.Web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddSession();
 
-//builder.Services.AddHttpClient<TriviaApiService>(client =>
-//{
-//    client.BaseAddress = new Uri("https://localhost:5001/api/");
-//});
+builder.Services.AddHttpClient<TriviaApiService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5100/api/");
+});
+
 
 var app = builder.Build();
 

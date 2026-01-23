@@ -20,16 +20,28 @@ namespace TriviaApp.API
             //services.AddAutoMapper(typeof(Startup));
 
             services.AddHttpContextAccessor();
+            services.AddCors(options =>
+            {
+                options.AddPolicy("AllowWeb", policy =>
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
 
             services.AddSingleton<DapperContext>();
             //services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 
             services.AddScoped<IUsuarioRepository, UsuarioRepository>();
             services.AddScoped<ITriviaRepository, TriviaRepository>();
+            services.AddScoped<IResultadoRepository, ResultadoRepository>();
             services.AddScoped<IRankingRepository, RankingRepository>();
 
             services.AddScoped<IUsuarioService, UsuarioService>();
             services.AddScoped<ITriviaService, TriviaService>();
+            services.AddScoped<IResultadoService, ResultadoService>();
             services.AddScoped<IRankingService, RankingService>();
 
             services.AddControllers();
@@ -53,7 +65,7 @@ namespace TriviaApp.API
 
             app.UseRouting();
 
-            app.UseCors();
+            app.UseCors("AllowWeb");
 
             app.UseResponseCaching();
 

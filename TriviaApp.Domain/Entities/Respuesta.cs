@@ -8,5 +8,7 @@ namespace TriviaApp.Domain.Entities
 {
     public class Respuesta
     {
+        public int RespuestaId { get; set; }
+        public string Texto { get; set; }
     }
 }

@@ -11,10 +11,12 @@ namespace TriviaApp.Web.Pages
         {
             _logger = logger;
         }
-
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            if (!HttpContext.Session.Keys.Contains("UsuarioId"))
+                return RedirectToPage("/Auth/Login");
 
+            return Page();
         }
     }
 }

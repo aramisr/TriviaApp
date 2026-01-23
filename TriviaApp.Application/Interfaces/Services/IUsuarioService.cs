@@ -9,7 +9,7 @@ namespace TriviaApp.Application.Interfaces.Services
 {
     public interface IUsuarioService
     {
-        Task<int> AddUsuarioAsync(string username, string password);
+        Task<int> SaveUsuarioAsync(string username, string password);
         Task<Usuario?> LoginAsync(string username, string password);
     }
 }

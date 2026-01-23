@@ -15,12 +15,12 @@ namespace TriviaApp.API.Controllers
             _usuarioService = usuarioService;
         }
 
-        [HttpPost("AddUsuario")]
-        public async Task<IActionResult> AddUsuario([FromBody] AuthRequestDTO request)
+        [HttpPost("SaveUsuario")]
+        public async Task<IActionResult> SaveUsuario([FromBody] AuthRequestDTO request)
         {
             try
             {
-                await _usuarioService.AddUsuarioAsync(
+                await _usuarioService.SaveUsuarioAsync(
                     request.Username,
                     request.Password
                 );

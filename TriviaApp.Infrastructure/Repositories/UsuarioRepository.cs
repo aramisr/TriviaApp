@@ -13,23 +13,23 @@ namespace TriviaApp.Infrastructure.Repositories
 {
     public class UsuarioRepository: IUsuarioRepository
     {
-        private readonly DapperContext _context;
+        private readonly DapperContext _dapperContext;
 
         public UsuarioRepository(DapperContext dapperContext)
         {
-            _context = dapperContext;
+            _dapperContext = dapperContext;
         }
 
-        public async Task<int> AddUsuarioAsync(string username, string passwordHash)
+        public async Task<int> SaveUsuarioAsync(string username, string passwordHash)
         {
-            using var connection = _context.CreateConnection();
+            using var connection = _dapperContext.CreateConnection();
 
             var parameters = new DynamicParameters();
             parameters.Add("@Username", username);
             parameters.Add("@PasswordHash", passwordHash);
 
             return await connection.ExecuteAsync(
-                "SP_AddUsuario",
+                "SP_SaveUsuario",
                 parameters,
                 commandType: CommandType.StoredProcedure
             );
@@ -37,7 +37,7 @@ namespace TriviaApp.Infrastructure.Repositories
 
         public async Task<Usuario?> LoginByUsernameAsync(string username)
         {
-            using var connection = _context.CreateConnection();
+            using var connection = _dapperContext.CreateConnection();
 
             return await connection.QueryFirstOrDefaultAsync<Usuario>(
                 "SP_LoginByUsername",
