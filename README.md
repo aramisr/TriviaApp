@@ -45,13 +45,15 @@ Nota: La cadena de conexión ha quedado agregada en el archivo `appsettings.json
 - ResultadoPartida
 
 ### Stored Procedures destacados:
-- SP_RegistrarUsuario
-- SP_LoginUsuario
-- SP_ObtenerCategorias
-- SP_ObtenerPreguntasPorCategoria
-- SP_GuardarResultado
-- SP_ObtenerRanking
-
+- SP_GetCategorias
+- SP_GetHistorialByUsuario
+- SP_GetPreguntasByCategoria
+- SP_GetRanking
+- SP_GetRespuestasByPregunta
+- SP_LoginByUsername
+- SP_ObtenerRankingGlobal
+- SP_SaveResultadoPartida
+- SP_SaveUsuario
 ---
 
 ## Funcionalidades
