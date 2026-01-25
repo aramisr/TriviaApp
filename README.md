@@ -42,7 +42,7 @@ Nota: La cadena de conexión ha quedado agregada en el archivo `appsettings.json
 - Categoria
 - Pregunta
 - Respuesta
-- ResultadoPartida
+- Partida
 
 ### Stored Procedures destacados:
 - SP_GetCategorias
