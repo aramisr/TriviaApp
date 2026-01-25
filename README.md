@@ -29,6 +29,8 @@ La solución está compuesta por dos proyectos:
 
 La aplicación se conecta a una base de datos creada en un **servidor de SQL Server en Azure**, configurado específicamente para esta prueba técnica.
 
+Nota: La cadena de conexión ha quedado agregada en el archivo `appsettings.json` del proyecto `TriviaApi`. Solamente para efectos de presentar la prueba técnica en un entorno de desarrollo, ya que en un entorno de producción se debe utilizar una cadena de conexión segura.
+
 ### Características:
 - Base de datos en la nube (Azure)
 - Conexión segura mediante cadena de conexión
@@ -90,7 +92,7 @@ La aplicación se conecta a una base de datos creada en un **servidor de SQL Ser
 
 ## Tecnologías utilizadas
 
-- C# .NET 7
+- C# .NET 8
 - ASP.NET Core Web API
 - Razor Pages
 - Bootstrap 5
